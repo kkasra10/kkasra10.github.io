@@ -93,7 +93,7 @@
   <div class="actions">
     <span id="status"></span>
     <button id="undo" title="Undo (Cmd/Ctrl+Z)">Undo</button>
-    <button id="redo" title="Redo (Shift+Cmd/Ctrl+Z)">Redo</button>
+    <button id="redo" title="Redo (Ctrl+Y or Shift+Cmd/Ctrl+Z)">Redo</button>
     <button id="clear">Clear</button>
     <button id="saveBtn" title="Save to Photos, Files or download">Save</button>
   </div>
@@ -439,6 +439,7 @@ $('undo').onclick = undo; $('redo').onclick = redo;
 $('clear').onclick = () => { pushUndo(); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); scheduleSave(); };
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
 });
 
 /* ---------- save / share ---------- */
