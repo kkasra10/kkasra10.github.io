@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Skecheet">
-<title>Skecheet</title>
+<meta name="apple-mobile-web-app-title" content="Sketcheet">
+<title>Sketcheet</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -87,7 +87,7 @@
 </head>
 <body>
 <header>
-  <h1>Skech<span>eet</span></h1>
+  <h1>Sketch<span>eet</span></h1>
   <div id="tabs"></div>
   <button id="newTab" title="New drawing">+ New</button>
   <div class="actions">
@@ -444,7 +444,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------- save / share ---------- */
 $('saveBtn').onclick = async () => {
-  const name = (list.find(d => d.id === curId)?.name || 'skecheet').replace(/[^\w\- ]/g, '') + '.png';
+  const name = (list.find(d => d.id === curId)?.name || 'sketcheet').replace(/[^\w\- ]/g, '') + '.png';
   const blob = await snap(), file = new File([blob], name, { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], title: name }); return; }
